@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cifrario di Cesare - TPS</title>
+
+    <!-- PARTE GRAFICA -->
     <style>
       * {
         box-sizing: border-box;
@@ -130,7 +132,9 @@
       }
     </style>
   </head>
+
   <body>
+    <!-- PARTE GRAFICA -->
     <div class="card">
       <h1>Cifrario di Cesare</h1>
 
@@ -157,16 +161,13 @@
       </div>
     </div>
 
+    <!-- CODICE -->
     <script>
       function cripta() {
         let t1 = document.getElementById("testo1").value.toLowerCase();
         let n1 = parseInt(document.getElementById("spostamento").value);
         let alfabeto = "abcdefghijklmnopqrstuvwxyz";
         let testoCriptato = "";
-
-        if (isNaN(n1)) {
-          n1 = 0;
-        }
 
         for (let i = 0; i < t1.length; i++) {
           let carattere = t1[i];
@@ -180,11 +181,8 @@
 
           if (posizione !== -1) {
             let nuovaPosizione = posizione + n1;
-            while (nuovaPosizione >= 26) {
+            if (nuovaPosizione >= 26) {
               nuovaPosizione = nuovaPosizione - 26;
-            }
-            while (nuovaPosizione < 0) {
-              nuovaPosizione = nuovaPosizione + 26;
             }
             testoCriptato = testoCriptato + alfabeto[nuovaPosizione];
           } else {
@@ -192,7 +190,7 @@
           }
         }
 
-        document.getElementById("risultato").textContent = testoCriptato || "—";
+        document.getElementById("risultato").textContent = testoCriptato;
       }
     </script>
   </body>
