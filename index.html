@@ -81,6 +81,15 @@
             color: #8b949e;
             font-size: 1.2rem;
         }
+
+        .lavoro-doppio {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lavoro-doppio .lavoro-item {
+            flex: 1;
+        }
     </style>
 </head>
 <body>
@@ -99,11 +108,16 @@
                 Calcolatrice
                 <span>→</span>
             </a>
-            <a href="Cifrario.html" class="lavoro-item">
-                Cifrario di Cesare
-                <span>→</span>
-            </a>
-            
+            <div class="lavoro-doppio">
+                <a href="Cifrario.html" class="lavoro-item">
+                    Cifrario
+                    <span>→</span>
+                </a>
+                <a href="Decifrario.html" class="lavoro-item">
+                    Decifrario
+                    <span>→</span>
+                </a>
+            </div>
         </div>
     </div>
 
