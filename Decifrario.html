@@ -1,0 +1,197 @@
+<!DOCTYPE HTML>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decifrario di Cesare - TPS</title>
+
+    <!-- PARTE GRAFICA -->
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #111418;
+        color: #f3f4f6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .card {
+        background-color: #161a1f;
+        border: 1px solid #262c34;
+        border-radius: 16px;
+        padding: 40px;
+        width: 100%;
+        max-width: 540px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 28px;
+        color: #ffffff;
+      }
+
+      .section-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #8b949e;
+        margin-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        background-color: #1c2128;
+        border: 1px solid #2d333b;
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 16px;
+        color: #ffffff;
+        outline: none;
+        transition: border-color 0.2s, background-color 0.2s;
+      }
+
+      input[type="text"]::placeholder,
+      input[type="number"]::placeholder {
+        color: #6e7681;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus {
+        border-color: #48525e;
+        background-color: #212730;
+      }
+
+      button {
+        width: 100%;
+        background-color: #1c2128;
+        border: 1px solid #2d333b;
+        border-radius: 12px;
+        padding: 16px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+      }
+
+      button:hover {
+        background-color: #242a33;
+        border-color: #444c56;
+      }
+
+      button:active {
+        transform: scale(0.99);
+      }
+
+      .arrow {
+        color: #8b949e;
+        font-size: 18px;
+        font-weight: 400;
+      }
+
+      .result-box {
+        margin-top: 24px;
+        background-color: #1c2128;
+        border: 1px solid #2d333b;
+        border-radius: 12px;
+        padding: 16px 18px;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        word-break: break-all;
+      }
+
+      #risultato {
+        font-size: 16px;
+        color: #e6edf3;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- PARTE GRAFICA -->
+    <div class="card">
+      <h1>Decifrario di Cesare</h1>
+
+      <div class="form-group">
+        <label class="section-label" for="testo1">Frase da decriptare</label>
+        <input type="text" id="testo1" placeholder="Inserisci il testo cifrato...">
+      </div>
+
+      <div class="form-group">
+        <label class="section-label" for="spostamento">Scostamento numerico</label>
+        <input type="number" id="spostamento" placeholder="Es. 3">
+      </div>
+
+      <button onclick="decripta()">
+        <span>Decripta frase</span>
+        <span class="arrow">&larr;</span>
+      </button>
+
+      <div class="form-group" style="margin-top: 24px; margin-bottom: 0;">
+        <span class="section-label">Risultato in minuscolo</span>
+        <div class="result-box">
+          <p id="risultato">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODICE -->
+    <script>
+      function decripta() {
+        let t1 = document.getElementById("testo1").value.toLowerCase();
+        let n1 = parseInt(document.getElementById("spostamento").value);
+        let alfabeto = "abcdefghijklmnopqrstuvwxyz";
+        let testoDecriptato = "";
+
+        for (let i = 0; i < t1.length; i++) {
+          let carattere = t1[i];
+          let posizione = -1;
+
+          for (let j = 0; j < alfabeto.length; j++) {
+            if (alfabeto[j] === carattere) {
+              posizione = j;
+            }
+          }
+
+          if (posizione !== -1) {
+            let nuovaPosizione = posizione - n1;
+            if (nuovaPosizione < 0) {
+              nuovaPosizione = nuovaPosizione + 26;
+            }
+            testoDecriptato = testoDecriptato + alfabeto[nuovaPosizione];
+          } else {
+            testoDecriptato = testoDecriptato + carattere;
+          }
+        }
+
+        document.getElementById("risultato").textContent = testoDecriptato;
+      }
+    </script>
+  </body>
+</html>
