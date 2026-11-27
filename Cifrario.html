@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cifrario di Cesare - TPS</title>
 
-    <!-- PARTE GRAFICA -->
+    <!-- ========================================== -->
+    <!-- PARTE GRAFICA (STILE CSS)                  -->
+    <!-- ========================================== -->
     <style>
       * {
         box-sizing: border-box;
@@ -32,6 +34,20 @@
         width: 100%;
         max-width: 540px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .back-link {
+        display: inline-block;
+        color: #8b949e;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        transition: color 0.2s;
+      }
+
+      .back-link:hover {
+        color: #ffffff;
       }
 
       h1 {
@@ -134,8 +150,11 @@
   </head>
 
   <body>
-    <!-- PARTE GRAFICA -->
+    <!-- ========================================== -->
+    <!-- PARTE GRAFICA (STRUTTURA HTML)             -->
+    <!-- ========================================== -->
     <div class="card">
+      <a href="index.html" class="back-link">&larr; Torna alla Repository</a>
       <h1>Cifrario di Cesare</h1>
 
       <div class="form-group">
@@ -161,7 +180,9 @@
       </div>
     </div>
 
-    <!-- CODICE -->
+    <!-- ========================================== -->
+    <!-- PARTE DI CODICE (LOGICA JAVASCRIPT)        -->
+    <!-- ========================================== -->
     <script>
       function cripta() {
         let t1 = document.getElementById("testo1").value.toLowerCase();
