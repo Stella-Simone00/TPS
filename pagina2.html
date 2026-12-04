@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <title>Pagina 2 - Spedizione</title>
+</head>
+<body>
+
+    <h2>2. Dati di Spedizione</h2>
+
+    <p>Indirizzo: <input type="text" id="indirizzoSped"></p>
+    <p>Città: <input type="text" id="cittaSped"></p>
+    <p>Nazione: <input type="text" id="nazioneSped"></p>
+
+    <button onclick="salvaDati()">Salva dati</button>
+    <a href="pagina3.html">Vai alla Pagina 3</a>
+
+    <script>
+        function salvaDati() {
+            let dati = JSON.parse(localStorage.getItem("datiUtente"));
+
+            dati[4] = document.getElementById("indirizzoSped").value;
+            dati[5] = document.getElementById("cittaSped").value;
+            dati[6] = document.getElementById("nazioneSped").value;
+
+            localStorage.setItem("datiUtente", JSON.stringify(dati));
+        }
+    </script>
+
+</body>
+</html>
