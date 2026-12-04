@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <title>Pagina 3 - Fatturazione</title>
+</head>
+<body>
+
+    <h2>3. Dati di Fatturazione</h2>
+
+    <p>Indirizzo: <input type="text" id="indirizzoFatt"></p>
+    <p>Città: <input type="text" id="cittaFatt"></p>
+    <p>Nazione: <input type="text" id="nazioneFatt"></p>
+    <p>Codice Fiscale: <input type="text" id="codiceFiscale"></p>
+
+    <button onclick="salvaDati()">Salva dati</button>
+    <a href="pagina4.html">Vai al Riepilogo</a>
+
+    <script>
+        function salvaDati() {
+            let dati = JSON.parse(localStorage.getItem("datiUtente"));
+
+            dati[7] = document.getElementById("indirizzoFatt").value;
+            dati[8] = document.getElementById("cittaFatt").value;
+            dati[9] = document.getElementById("nazioneFatt").value;
+            dati[10] = document.getElementById("codiceFiscale").value;
+
+            localStorage.setItem("datiUtente", JSON.stringify(dati));
+        }
+    </script>
+
+</body>
+</html>
