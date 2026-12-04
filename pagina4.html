@@ -1,32 +1,165 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <title>Pagina 4 - Riepilogo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 4 - Riepilogo Dati</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #58a6ff;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title {
+            color: #8b949e;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .result-box {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 16px;
+            color: #f0f6fc;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .result-box strong {
+            color: #8b949e;
+            font-weight: 600;
+        }
+
+        .btn-action {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #21262d;
+            border: 1px solid #30363d;
+            padding: 16px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #f0f6fc;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            border-color: #58a6ff;
+            background: #282e36;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger:hover {
+            border-color: #f85149;
+            color: #f85149;
+        }
+
+        .btn-action span {
+            color: #8b949e;
+            font-size: 1.2rem;
+        }
+    </style>
 </head>
 <body>
 
-    <h2>4. Riepilogo dei tuoi dati</h2>
+    <div class="card">
+        <a href="index.html" class="back-link">← Torna alla Repository</a>
+        <h1>4. Riepilogo Dati</h1>
 
-    <h3>Dati Personali</h3>
-    <p>Nome: <span id="mostraNome"></span></p>
-    <p>Cognome: <span id="mostraCognome"></span></p>
-    <p>Età: <span id="mostraEta"></span></p>
-    <p>Sesso: <span id="mostraSesso"></span></p>
+        <div class="section-title">Dati Personali</div>
+        <div class="result-box">
+            <p><strong>Nome:</strong> <span id="mostraNome">—</span></p>
+            <p><strong>Cognome:</strong> <span id="mostraCognome">—</span></p>
+            <p><strong>Età:</strong> <span id="mostraEta">—</span></p>
+            <p><strong>Sesso:</strong> <span id="mostraSesso">—</span></p>
+        </div>
 
-    <h3>Dati di Spedizione</h3>
-    <p>Indirizzo: <span id="mostraIndirizzoSped"></span></p>
-    <p>Città: <span id="mostraCittaSped"></span></p>
-    <p>Nazione: <span id="mostraNazioneSped"></span></p>
+        <div class="section-title">Dati di Spedizione</div>
+        <div class="result-box">
+            <p><strong>Indirizzo:</strong> <span id="mostraIndirizzoSped">—</span></p>
+            <p><strong>Città:</strong> <span id="mostraCittaSped">—</span></p>
+            <p><strong>Nazione:</strong> <span id="mostraNazioneSped">—</span></p>
+        </div>
 
-    <h3>Dati di Fatturazione</h3>
-    <p>Indirizzo: <span id="mostraIndirizzoFatt"></span></p>
-    <p>Città: <span id="mostraCittaFatt"></span></p>
-    <p>Nazione: <span id="mostraNazioneFatt"></span></p>
-    <p>Codice Fiscale: <span id="mostraCF"></span></p>
+        <div class="section-title">Dati di Fatturazione</div>
+        <div class="result-box">
+            <p><strong>Indirizzo:</strong> <span id="mostraIndirizzoFatt">—</span></p>
+            <p><strong>Città:</strong> <span id="mostraCittaFatt">—</span></p>
+            <p><strong>Nazione:</strong> <span id="mostraNazioneFatt">—</span></p>
+            <p><strong>Codice Fiscale:</strong> <span id="mostraCF">—</span></p>
+        </div>
 
-    <br>
-    <button onclick="cancellaTutto()">Cancella tutto</button>
-    <a href="pagina1.html">Torna all'inizio</a>
+        <br>
+
+        <button class="btn-action btn-danger" onclick="cancellaTutto()">
+            Cancella dati salvati
+            <span>✕</span>
+        </button>
+
+        <a href="pagina1.html" class="btn-action">
+            Ricomincia da capo
+            <span>↺</span>
+        </a>
+
+        <a href="index.html" class="btn-action">
+            Torna alla Index
+            <span>→</span>
+        </a>
+    </div>
 
     <script>
         let dati = JSON.parse(localStorage.getItem("datiUtente"));
@@ -47,6 +180,7 @@
 
         function cancellaTutto() {
             localStorage.clear();
+            alert("Dati cancellati!");
         }
     </script>
 
