@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <title>Pagina 4 - Riepilogo</title>
+</head>
+<body>
+
+    <h2>4. Riepilogo dei tuoi dati</h2>
+
+    <h3>Dati Personali</h3>
+    <p>Nome: <span id="mostraNome"></span></p>
+    <p>Cognome: <span id="mostraCognome"></span></p>
+    <p>Età: <span id="mostraEta"></span></p>
+    <p>Sesso: <span id="mostraSesso"></span></p>
+
+    <h3>Dati di Spedizione</h3>
+    <p>Indirizzo: <span id="mostraIndirizzoSped"></span></p>
+    <p>Città: <span id="mostraCittaSped"></span></p>
+    <p>Nazione: <span id="mostraNazioneSped"></span></p>
+
+    <h3>Dati di Fatturazione</h3>
+    <p>Indirizzo: <span id="mostraIndirizzoFatt"></span></p>
+    <p>Città: <span id="mostraCittaFatt"></span></p>
+    <p>Nazione: <span id="mostraNazioneFatt"></span></p>
+    <p>Codice Fiscale: <span id="mostraCF"></span></p>
+
+    <br>
+    <button onclick="cancellaTutto()">Cancella tutto</button>
+    <a href="pagina1.html">Torna all'inizio</a>
+
+    <script>
+        let dati = JSON.parse(localStorage.getItem("datiUtente"));
+
+        document.getElementById("mostraNome").innerText = dati[0];
+        document.getElementById("mostraCognome").innerText = dati[1];
+        document.getElementById("mostraEta").innerText = dati[2];
+        document.getElementById("mostraSesso").innerText = dati[3];
+
+        document.getElementById("mostraIndirizzoSped").innerText = dati[4];
+        document.getElementById("mostraCittaSped").innerText = dati[5];
+        document.getElementById("mostraNazioneSped").innerText = dati[6];
+
+        document.getElementById("mostraIndirizzoFatt").innerText = dati[7];
+        document.getElementById("mostraCittaFatt").innerText = dati[8];
+        document.getElementById("mostraNazioneFatt").innerText = dati[9];
+        document.getElementById("mostraCF").innerText = dati[10];
+
+        function cancellaTutto() {
+            localStorage.clear();
+        }
+    </script>
+
+</body>
+</html>
